@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活品質升級試算器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-5">
+    <div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">生活品質升級試算</h2>
+            <p class="text-sm text-gray-500 mt-2">小改變，換取更好的自己</p>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">夢想產品的價格 (NT$)</label>
+                <input id="itemPrice" type="number" value="15000" class="w-full border-gray-300 border p-3 rounded-xl focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">每日願意省下的金額 (如飲料、咖啡)</label>
+                <select id="dailySave" class="w-full border-gray-300 border p-3 rounded-xl focus:ring-2 focus:ring-indigo-500">
+                    <option value="50">NT$ 50 (少喝一杯手搖飲)</option>
+                    <option value="100">NT$ 100 (少喝一杯精品咖啡)</option>
+                    <option value="200">NT$ 200 (少吃一頓外送大餐)</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="calculateGift()" class="w-full mt-6 bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg">看看多久能擁有它？</button>
+
+        <div id="resultCard" class="mt-8 p-6 bg-indigo-50 rounded-2xl border border-indigo-100 hidden">
+            <div class="text-center">
+                <p class="text-indigo-800 text-sm">只要堅持省下小錢</p>
+                <div class="my-2">
+                    <span id="daysNeeded" class="text-4xl font-black text-indigo-600">--</span>
+                    <span class="text-indigo-600 font-bold"> 天</span>
+                </div>
+                <p class="text-indigo-800 text-sm">你就能無痛擁有這份美好！</p>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-indigo-200">
+                <p id="motivateText" class="text-xs text-indigo-600 italic text-center"></p>
+            </div>
+
+            <a href="你的商場連結" class="block mt-6 text-center bg-white text-indigo-600 border-2 border-indigo-600 py-3 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition">立即前往選購</a>
+        </div>
+    </div>
+
+    <script>
+        function calculateGift() {
+            const price = parseFloat(document.getElementById('itemPrice').value);
+            const save = parseFloat(document.getElementById('dailySave').value);
+            const days = Math.ceil(price / save);
+            
+            document.getElementById('resultCard').classList.remove('hidden');
+            document.getElementById('daysNeeded').innerText = days;
+
+            let motivation = "";
+            if (days <= 30) {
+                motivation = "不到一個月！這幾乎是馬上就能實現的升級。";
+            } else if (days <= 90) {
+                motivation = "三個月的時間，讓你的生活品質有質的飛躍。";
+            } else {
+                motivation = "平均每天不到一頓飯錢，換取長期使用的舒適。";
+            }
+            document.getElementById('motivateText').innerText = motivation;
+        }
+    </script>
+</body>
+</html>
